@@ -1,0 +1,14 @@
+services:
+  github-runner:
+    # Shorthand for:
+    # build:
+    #   context: ./infrastructure/github-runner
+    #   dockerfile: Dockerfile
+    build: ./infrastructure/github-runner
+    container_name: github-runner
+    restart: unless-stopped
+    env_file:
+      - ./infrastructure/github-runner/.env # env_file is relative to docker-compose.yaml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # Share host Docker daemon with runner
+      - /tmp/gh-runner-work:/tmp/gh-runner-work
